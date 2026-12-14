@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Chit
+GenericName=Invoices
+Comment=Make invoices and keep them on your computer
+Exec=chit
+Icon=chit
+Terminal=false
+Categories=Office;Finance;
+Keywords=invoice;bill;receipt;gst;vat;
