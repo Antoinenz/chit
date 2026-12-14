@@ -1,0 +1,53 @@
+[package]
+name = "chit"
+version = "0.1.0"
+edition = "2024"
+description = "Simple, free, local invoices"
+authors = ["Antoine Rossi"]
+license = "MIT"
+repository = "https://github.com/Antoinenz/chit"
+
+[dependencies]
+chrono = { version = "0.4", features = ["serde"] }
+dirs = "7.0.0"
+ed25519-dalek = "3.0.0"
+eframe = { version = "0.38.0", default-features = false, features = ["glow", "accesskit", "clipboard", "default_fonts", "links", "wayland", "x11", "persistence"] }
+egui_extras = { version = "0.38", features = ["datepicker", "serde"] }
+env_logger = "0.11.13"
+flate2 = "1.1.11"
+krilla = { version = "0.8.2", default-features = false, features = ["simple-text"] }
+log = "0.4"
+rfd = "0.18.0"
+rustybuzz = "0.20.1"
+self-replace = "1.5.1"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.11.3"
+tar = "0.4.46"
+ureq = { version = "3.6.0", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots", "gzip"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+zip = { version = "9.9.0", default-features = false, features = ["deflate"] }
+jiff = { version = "1", default-features = false, features = ["std"] }
+
+[profile.release]
+lto = "thin"
+strip = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+muda = "0.22.2"
+arboard = { version = "3.7", default-features = false }
+
+[target."cfg(windows)".build-dependencies]
+winresource = "0.1.34"
+
+[package.metadata.deb]
+name = "chit"
+maintainer = "Antoine Rossi"
+section = "office"
+extended-description = "Make invoices on your own computer: who you are, who you bill, the charges, tax and dates. Saves PDFs and keeps a history. Nothing leaves your machine."
+assets = [
+    ["target/release/chit", "usr/bin/", "755"],
+    ["packaging/linux/chit.desktop", "usr/share/applications/", "644"],
+    ["assets/icon-256.png", "usr/share/icons/hicolor/256x256/apps/chit.png", "644"],
+    ["README.md", "usr/share/doc/chit/README.md", "644"],
+]
